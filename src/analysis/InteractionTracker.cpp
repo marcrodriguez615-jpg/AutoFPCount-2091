@@ -98,9 +98,9 @@ void InteractionTracker::sample(const PlayerObject* player, std::uint64_t tick) 
     current.x = player->m_position.x;
     current.y = player->m_position.y;
     current.ground1 = player->m_isOnGround;
-    current.ground2 = player->m_isOnGround2;
-    current.ground3 = player->m_isOnGround3;
-    current.ground4 = player->m_isOnGround4;
+    current.ground2 = player->m_touchingGround;
+    current.ground3 = player->m_landedSinceFlip;
+    current.ground4 = player->m_wasTouchingGround;
     current.onSlope = player->m_isCollidingWithSlope;
     current.sliding = player->m_isSliding;
     current.rotating = player->m_isRotating;
