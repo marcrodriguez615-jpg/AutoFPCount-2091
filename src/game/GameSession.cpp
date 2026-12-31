@@ -338,8 +338,8 @@ WindowContext GameSession::buildContext(PlayLayer* layer, const PendingClick& cl
 
         if (const PlayerObject* player = layer->m_player1) {
             ctx.playerAlive = !player->m_isDead;
-            ctx.grounded = player->m_isOnGround || player->m_isOnGround2 ||
-                           player->m_isOnGround3 || player->m_isOnGround4;
+            ctx.grounded = player->m_isOnGround || player->m_touchingGround ||
+                           player->m_landedSinceFlip || player->m_wasTouchingGround;
             ctx.onSlope = player->m_isCollidingWithSlope;
         }
     }
